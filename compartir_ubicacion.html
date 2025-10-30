@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compartir ubicación</title>
+</head>
+<body>
+  <h2>Compartir ubicación actual</h2>
+  <button onclick="getLocation()">📍 Obtener coordenadas</button>
+  <p id="output"></p>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const coords = `Latitud: ${lat}, Longitud: ${lon}`;
+          document.getElementById("output").innerText = coords;
+
+          // Enlace para compartir por WhatsApp
+          const mensaje = encodeURIComponent(`Mis coordenadas son: ${coords}`);
+          const whatsappLink = `https://wa.me/?text=${mensaje}`;
+          window.open(whatsappLink, "_blank");
+        });
+      } else {
+        document.getElementById("output").innerText = "Geolocalización no soportada.";
+      }
+    }
+  </script>
+</body>
+</html>
